@@ -1,0 +1,256 @@
+-- XLS多功能制裁盒子 · Roblox可视化注入面板
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "XLS制裁盒子"
+ScreenGui.Parent = PlayerGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local FloatBtn = Instance.new("TextButton")
+FloatBtn.Name = "FloatBtn"
+FloatBtn.Size = UDim2.new(0,52,0,52)
+FloatBtn.Position = UDim2.new(1,-76,1,-76)
+FloatBtn.BackgroundColor3 = Color3.fromRGB(123,26,162)
+FloatBtn.BorderSizePixel = 0
+FloatBtn.Text = "☠"
+FloatBtn.Font = Enum.Font.SourceSansBold
+FloatBtn.TextSize = 20
+FloatBtn.TextColor3 = Color3.new(1,1,1)
+FloatBtn.AutoLocalize = false
+FloatBtn.Parent = ScreenGui
+FloatBtn.UIGradient = Instance.new("UIGradient")
+FloatBtn.UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(123,26,162)),ColorSequenceKeypoint.new(1,Color3.fromRGB(74,20,140))}
+FloatBtn.UIGradient.Parent = FloatBtn
+local FloatCorner = Instance.new("UICorner")
+FloatCorner.CornerRadius = UDim.new(1,0)
+FloatCorner.Parent = FloatBtn
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainPanel"
+MainFrame.Size = UDim2.new(0,320,0,420)
+MainFrame.Position = UDim2.new(1,-344,1,-444)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30,11,51)
+MainFrame.BorderSizePixel = 1
+MainFrame.BorderColor3 = Color3.fromRGB(123,26,162)
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0,32)
+MainCorner.Parent = MainFrame
+
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1,0,0,44)
+Header.BackgroundColor3 = Color3.fromRGB(42,16,71)
+Header.BorderSizePixel = 0
+Header.Parent = MainFrame
+local HeaderLine = Instance.new("Frame")
+HeaderLine.Size = UDim2.new(1,0,0,1)
+HeaderLine.Position = UDim2.new(0,0,1,-1)
+HeaderLine.BackgroundColor3 = Color3.fromRGB(74,20,140)
+HeaderLine.Parent = Header
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(0,200,1,0)
+Title.Position = UDim2.new(0,16,0,0)
+Title.BackgroundTransparency = 1
+Title.Text = "XLS制裁盒子"
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 16
+Title.TextColor3 = Color3.fromRGB(224,195,252)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Header
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0,44,1,0)
+CloseBtn.Position = UDim2.new(1,-44,0,0)
+CloseBtn.BackgroundTransparency = 1
+CloseBtn.Text = "×"
+CloseBtn.Font = Enum.Font.SourceSansBold
+CloseBtn.TextSize = 18
+CloseBtn.TextColor3 = Color3.fromRGB(199,159,239)
+CloseBtn.Parent = Header
+
+local FuncContainer = Instance.new("Frame")
+FuncContainer.Size = UDim2.new(1,0,1,-84)
+FuncContainer.Position = UDim2.new(0,0,0,44)
+FuncContainer.BackgroundTransparency = 1
+FuncContainer.Parent = MainFrame
+local FuncList = Instance.new("UIListLayout")
+FuncList.Padding = UDim.new(0,12)
+FuncList.FillDirection = Enum.FillDirection.Vertical
+FuncList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+FuncList.Parent = FuncContainer
+
+local Functions = {
+    {Name = "👁 人物透视", Key = "ESP", Enabled = false},
+    {Name = "🎯 自动瞄准", Key = "AIM", Enabled = false},
+    {Name = "💀 头部锁定", Key = "LOCKHEAD", Enabled = false},
+    {Name = "🚀 超级跳跃", Key = "JUMP", Enabled = false},
+    {Name = "🏃 极速奔跑", Key = "SPEED", Enabled = false}
+}
+local Switches = {}
+
+for i,func in ipairs(Functions) do
+    local Item = Instance.new("Frame")
+    Item.Size = UDim2.new(0.92,0,0,40)
+    Item.BackgroundColor3 = Color3.fromRGB(44,16,71)
+    Item.BorderSizePixel = 0
+    Item.Parent = FuncContainer
+    local ItemCorner = Instance.new("UICorner")
+    ItemCorner.CornerRadius = UDim.new(0,12)
+    ItemCorner.Parent = Item
+
+    local NameLabel = Instance.new("TextLabel")
+    NameLabel.Size = UDim2.new(0,180,1,0)
+    NameLabel.Position = UDim2.new(0,12,0,0)
+    NameLabel.BackgroundTransparency = 1
+    NameLabel.Text = func.Name
+    NameLabel.Font = Enum.Font.SourceSans
+    NameLabel.TextSize = 14
+    NameLabel.TextColor3 = Color3.new(1,1,1)
+    NameLabel.TextXAlignment = Enum.TextXAlignment.Left
+    NameLabel.Parent = Item
+
+    local SwitchBtn = Instance.new("TextButton")
+    SwitchBtn.Size = UDim2.new(0,40,0,22)
+    SwitchBtn.Position = UDim2.new(1,-52,0.5,-11)
+    SwitchBtn.BackgroundColor3 = Color3.fromRGB(74,20,140)
+    SwitchBtn.BorderSizePixel = 0
+    SwitchBtn.Text = ""
+    SwitchBtn.AutoLocalize = false
+    SwitchBtn.Parent = Item
+    local SwitchCorner = Instance.new("UICorner")
+    SwitchCorner.CornerRadius = UDim.new(1,0)
+    SwitchCorner.Parent = SwitchBtn
+
+    local SwitchDot = Instance.new("Frame")
+    SwitchDot.Size = UDim2.new(0,18,0,18)
+    SwitchDot.Position = UDim2.new(0,2,0.5,-9)
+    SwitchDot.BackgroundColor3 = Color3.new(1,1,1)
+    SwitchDot.BorderSizePixel = 0
+    SwitchDot.Parent = SwitchBtn
+    local DotCorner = Instance.new("UICorner")
+    DotCorner.CornerRadius = UDim.new(1,0)
+    DotCorner.Parent = SwitchDot
+
+    Switches[func.Key] = {Btn=SwitchBtn, Dot=SwitchDot, Enabled=false}
+    SwitchBtn.MouseButton1Click:Connect(function()
+        local state = not Switches[func.Key].Enabled
+        Switches[func.Key].Enabled = state
+        if state then
+            SwitchBtn.BackgroundColor3 = Color3.fromRGB(46,204,113)
+            TweenService:Create(SwitchDot,TweenInfo.new(0.2),{Position=UDim2.new(1,-20,0.5,-9)}):Play()
+        else
+            SwitchBtn.BackgroundColor3 = Color3.fromRGB(74,20,140)
+            TweenService:Create(SwitchDot,TweenInfo.new(0.2),{Position=UDim2.new(0,2,0.5,-9)}):Play()
+        end
+    end)
+end
+
+local Footer = Instance.new("Frame")
+Footer.Size = UDim2.new(1,0,0,40)
+Footer.Position = UDim2.new(0,0,1,-40)
+Footer.BackgroundColor3 = Color3.fromRGB(42,16,71)
+Footer.BorderSizePixel = 0
+Footer.Parent = MainFrame
+local FooterLine = Instance.new("Frame")
+FooterLine.Size = UDim2.new(1,0,0,1)
+FooterLine.BackgroundColor3 = Color3.fromRGB(74,20,140)
+FooterLine.Parent = Footer
+
+local ResetBtn = Instance.new("TextButton")
+ResetBtn.Size = UDim2.new(0.46,0,1,0)
+ResetBtn.Position = UDim2.new(0,8,0,0)
+ResetBtn.BackgroundColor3 = Color3.fromRGB(44,16,71)
+ResetBtn.BorderSizePixel = 0
+ResetBtn.Text = "重置全部"
+ResetBtn.Font = Enum.Font.SourceSans
+ResetBtn.TextSize = 13
+ResetBtn.TextColor3 = Color3.fromRGB(199,159,239)
+ResetBtn.AutoLocalize = false
+ResetBtn.Parent = Footer
+local ResetCorner = Instance.new("UICorner")
+ResetCorner.CornerRadius = UDim.new(0,10)
+ResetCorner.Parent = ResetBtn
+
+local ClosePanelBtn = Instance.new("TextButton")
+ClosePanelBtn.Size = UDim2.new(0.46,0,1,0)
+ClosePanelBtn.Position = UDim2.new(0.5,0,0,0)
+ClosePanelBtn.BackgroundColor3 = Color3.fromRGB(123,26,162)
+ClosePanelBtn.BorderSizePixel = 0
+ClosePanelBtn.Text = "关闭面板"
+ClosePanelBtn.Font = Enum.Font.SourceSans
+ClosePanelBtn.TextSize = 13
+ClosePanelBtn.TextColor3 = Color3.new(1,1,1)
+ClosePanelBtn.AutoLocalize = false
+ClosePanelBtn.Parent = Footer
+local ClosePanelCorner = Instance.new("UICorner")
+ClosePanelCorner.CornerRadius = UDim.new(0,10)
+ClosePanelCorner.Parent = ClosePanelBtn
+
+FloatBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+CloseBtn.MouseButton1Click:Connect(function() MainFrame.Visible = false end)
+ClosePanelBtn.MouseButton1Click:Connect(function() MainFrame.Visible = false end)
+
+ResetBtn.MouseButton1Click:Connect(function()
+    for _,v in pairs(Switches) do
+        v.Enabled = false
+        v.Btn.BackgroundColor3 = Color3.fromRGB(74,20,140)
+        TweenService:Create(v.Dot,TweenInfo.new(0.2),{Position=UDim2.new(0,2,0.5,-9)}):Play()
+    end
+end)
+
+RunService.RenderStepped:Connect(function()
+    if Switches.ESP.Enabled then
+        for _,v in pairs(Players:GetPlayers()) do
+            if v ~= LocalPlayer and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+                v.Character.HumanoidRootPart.BrickColor = BrickColor.new("Bright green")
+                v.Character.HumanoidRootPart.Transparency = 0.5
+                v.Character.HumanoidRootPart.CanCollide = false
+            end
+        end
+    else
+        for _,v in pairs(Players:GetPlayers()) do
+            if v ~= LocalPlayer and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+                v.Character.HumanoidRootPart.BrickColor = BrickColor.new("Medium stone grey")
+                v.Character.HumanoidRootPart.Transparency = 0
+v.角色.人形根部.CanCollide = true
+结束
+结束
+结束
+
+如果开关.JumP.启用和本地播放器.字符和本地播放器.字符：查找第一儿童（“人形”）则
+本地玩家.角色.人形.跳跃能力 = 120
+否则如果本地玩家（Local Player）。角色和本地玩家。角色：寻找第一个孩子（“人形”） 则
+本地玩家.角色.人形.跳跃能力 = 50
+结束
+
+如果开关.速度.启用和本地播放器.字符和本地播放器.字符：查找第一儿童（"人形"）则
+本地玩家.角色.人形.行走速度 = 45
+否则如果本地玩家（Local Player）。角色和本地玩家。角色：寻找第一个孩子（"人形"）则
+本地玩家.角色.人形.行走速度 = 16
+结束
+结束）
+
+用户输入服务.输入开始:连接（函数（输入）
+如果输入.用户输入类型==枚举.用户输入类型.鼠标按钮1且开关.目标.启用，则
+本地最近 = 零
+本地最近距离 = 数学.巨大
+对于_，v在对（玩家：GetPlayer（））中进行
+如果v~=局部参与者和v字符和v角色：寻找第一个孩子（“头”）那么
+局部距离=（v角色.头部.位置-本地玩家角色.人形根部.位置）.大小
+如果距离 < 最近距离 那么
+最近距离 = 距离
+最近的=v角色。头部
+结束
+结束
+结束
+如果最近，那么
+工作区。当前摄像机。新（工作区）
